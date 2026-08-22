@@ -1,0 +1,23 @@
+output "BNQ BenQ RD280UG EMS6T00187087" {
+    mode 3840x2560@119.990997
+    position 0,0
+    scale 1.5
+    alias $HOME_1
+}
+
+output "BOE 0x0BC9 Unknown" {
+    mode 2560x1600@60.001999
+    position 0,0 
+    scale 1.5
+    alias $INTERNAL
+}
+
+profile home_1 {
+    output $INTERNAL disable
+    output $HOME_1 enable 
+}
+
+profile roam {
+    output $INTERNAL enable
+    output $HOME_1 disable
+}
