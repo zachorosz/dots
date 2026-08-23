@@ -1,11 +1,11 @@
-background = #202020
+background = #000000
 foreground = #e7e7e7
 cursor-color = #e7e7e7
 cursor-text = #202020
 selection-background = #5f9dff
 selection-foreground = #e7e7e7
 
-palette = 0=#202020
+palette = 0=#000000
 palette = 1=#ff7171
 palette = 2=#C3E88D
 palette = 3=#ffb45e
