@@ -19,5 +19,4 @@ profile home_1 {
 
 profile roam {
     output $INTERNAL enable
-    output $HOME_1 disable
 }
