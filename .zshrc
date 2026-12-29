@@ -44,5 +44,7 @@ _source_plugin() {
 _source_plugin zsh-autosuggestions
 # _source_plugin zsh-syntax-highlighting
 
+eval "$(fzf --zsh)"
+
 alias dots='/usr/bin/git --git-dir=$HOME/.dots/ --work-tree=$HOME'
 alias vim=nvim
