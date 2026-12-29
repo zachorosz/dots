@@ -69,25 +69,25 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
         local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
 
+        vim.diagnostic.config({
+            virtual_text = true,
+        })
+
         -- Enable auto-completion. Note: Use CTRL-Y to select an item. |complete_CTRL-Y|
         if client:supports_method('textDocument/completion') then
             vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
         end
 
-        -- Auto-format ("lint") on save.
-        -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
-        if not client:supports_method('textDocument/willSaveWaitUntil')
-            and client:supports_method('textDocument/formatting') then
-            vim.api.nvim_create_autocmd('BufWritePre', {
-                group = vim.api.nvim_create_augroup('my.lsp', { clear = false }),
-                buffer = args.buf,
-                callback = function()
-                    vim.lsp.buf.format({ bufnr = args.buf, id = client.id, timeout_ms = 1000 })
-                end,
-            })
-        end
+        -- Formatting on save is handled by conform.nvim
     end,
 })
 
-vim.lsp.enable({ 'gopls', 'lua_ls', 'rust-analyzer', 'ts_ls' })
-vim.diagnostic.config({ virtual_text = true })
+local lsp_servers = {}
+for name, type in vim.fs.dir(vim.fn.stdpath("config") .. "/lsp") do
+    if type == "file" and name:match("%.lua$") then
+        table.insert(lsp_servers, name:match("(.+)%.lua$"))
+    end
+end
+if #lsp_servers > 0 then
+    vim.lsp.enable(lsp_servers)
+end

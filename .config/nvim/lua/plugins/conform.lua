@@ -10,6 +10,7 @@ require("conform").setup({
         typescriptreact = { "prettier" },
         css = { "prettier" },
         html = { "prettier" },
+        proto = { "buf" },
     },
     default_format_opts = {
         lsp_format = "fallback",
